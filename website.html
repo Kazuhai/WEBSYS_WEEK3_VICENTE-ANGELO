@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio | Favorites</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-yellow: #FFF9C4;
+            --bar-cyan: #4DD0E1;
+            --main-mint: #69F0AE; /* Mint Green background based on your image */
+            --ink: #000000;
+            --pill-orange: #FF9800; /* Orange pills for contrast */
+            --btn-light-green: #B2FF59;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-yellow);
+            color: var(--ink);
+        }
+
+        .viewport {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- Neobrutalist Bars --- */
+        .bar-container {
+            flex: 0 0 10vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .cyan-strip {
+            width: 100%;
+            height: 50%;
+            background-color: var(--bar-cyan);
+            border-top: 4px solid var(--ink);
+            border-bottom: 4px solid var(--ink);
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .pill {
+            width: 15%;
+            height: 150%;
+            background-color: var(--pill-orange);
+            border: 4px solid var(--ink);
+            border-radius: 50px;
+            box-shadow: 4px 0px 0px rgba(0,0,0,0.1);
+        }
+
+        /* --- Main Content Section --- */
+        .main-content {
+            flex: 1;
+            background-color: var(--main-mint);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-top: 4px solid var(--ink);
+            border-bottom: 4px solid var(--ink);
+            position: relative;
+            background-image: radial-gradient(rgba(0,0,0,0.05) 2px, transparent 2px);
+            background-size: 25px 25px;
+        }
+
+        .layout-container {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 5vw;
+            width: 90%;
+            max-width: 1200px;
+            align-items: center;
+        }
+
+        /* --- Left Side: Large Photo Area --- */
+        .photo-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 5px solid var(--ink);
+            border-radius: 20px;
+            box-shadow: 15px 15px 0px var(--ink);
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .photo-box:hover {
+            transform: scale(1.02) rotate(1deg);
+            box-shadow: 20px 20px 0px var(--ink);
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Right Side: List & Bio --- */
+        .info-area {
+            text-align: center;
+        }
+
+        .title h1 {
+            font-size: clamp(1.8rem, 5vh, 3.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            background: var(--ink);
+            color: white;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 4px;
+        }
+
+        /* Enhanced List Design */
+        .fav-list {
+            text-align: left;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border: 3px solid var(--ink);
+            border-radius: 15px;
+        }
+
+        .fav-list ul {
+            list-style: none;
+        }
+
+        .fav-list li {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .fav-list strong {
+            font-size: 1.3rem;
+            text-decoration: underline;
+            margin-right: 5px;
+        }
+
+        /* --- Buttons --- */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .btn {
+            padding: 12px 45px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--ink);
+            background-color: var(--btn-light-green);
+            border: 4px solid var(--ink);
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 8px 8px 0px var(--ink);
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 12px 12px 0px var(--ink);
+        }
+
+        .btn-back {
+            background-color: var(--bg-yellow);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="viewport">
+        <div class="bar-container">
+            <div class="cyan-strip">
+                <div class="pill"></div>
+                <div class="pill"></div>
+                <div class="pill"></div>
+            </div>
+        </div>
+
+        <main class="main-content">
+            <div class="layout-container">
+                
+                <div class="photo-box">
+                    <img src="IMAGES\6.webp" alt="Websites Image">
+                </div>
+
+                <div class="info-area">
+                    <div class="title">
+                        <h1>My Favorite Website</h1>
+                    </div>
+
+                    <div class="fav-list">
+                        <ul>
+                            <li><strong>YouTube:</strong> My primary source for coding tutorials and developer vlogs.</li>
+                            <li><strong>9Anime:</strong> Where I go to relax and watch my favorite anime series.</li>
+                            <li><strong>TikTok:</strong> Great for quick entertainment and discovering trending tech tips.</li>
+                            <li><strong>Instagram:</strong> I use this to find inspiration for UI/UX and visual aesthetics.</li>
+                            <li><strong>W3Schools:</strong> An essential reference for checking HTML and CSS documentation quickly.</li>
+                        </ul>
+                    </div>
+
+                  <div class="button-row">
+                         <a href="index.html" class="btn">CONTINUE</a>
+                        <a href="dashbord.html" class="btn btn-back">BACK</a>
+                    </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <div class="bar-container">
+            <div class="cyan-strip">
+                <div class="pill"></div>
+                <div class="pill"></div>
+                <div class="pill"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
